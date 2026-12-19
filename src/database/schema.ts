@@ -35,8 +35,8 @@ export const launchboxGameTable = sqliteTable(
     wikipediaUrl: text(),
   },
   (table) => [
-    index('idx_launchbox_games_compact_name').on(table.compactName),
-    index('idx_launchbox_games_goodcodes_compact_name').on(table.goodcodesBaseCompactName),
+    index('idx_launchbox_games_compact_name_platform').on(table.compactName, table.platform),
+    index('idx_launchbox_games_goodcodes_compact_name_platform').on(table.goodcodesBaseCompactName, table.platform),
   ],
 )
 
@@ -80,7 +80,9 @@ export const launchboxGameAlternateNameTable = sqliteTable(
     id: text().primaryKey().notNull().$defaultFn(nanoid),
     region: text(),
   },
-  (table) => [index('idx_launchbox_game_alternate_name_compact_name').on(table.compactName)],
+  (table) => [
+    index('idx_launchbox_game_alternate_name_compact_name_database_id').on(table.compactName, table.databaseId),
+  ],
 )
 
 export const libretroGameTable = sqliteTable(
@@ -108,10 +110,13 @@ export const libretroGameTable = sqliteTable(
     users: integer(),
   },
   (table) => [
-    index('idx_libretro_games_md5').on(table.md5),
-    index('idx_libretro_games_rom_name').on(table.romName),
-    index('idx_libretro_games_name').on(table.name),
-    index('idx_libretro_games_compact_name').on(table.compactName),
-    index('idx_libretro_games_goodcodes_base_compact_name').on(table.goodcodesBaseCompactName),
+    index('idx_libretro_games_md5_platform').on(table.md5, table.platform),
+    index('idx_libretro_games_rom_name_platform').on(table.romName, table.platform),
+    index('idx_libretro_games_name_platform').on(table.name, table.platform),
+    index('idx_libretro_games_compact_name_platform').on(table.compactName, table.platform),
+    index('idx_libretro_games_goodcodes_base_compact_name_platform').on(
+      table.goodcodesBaseCompactName,
+      table.platform,
+    ),
   ],
 )
