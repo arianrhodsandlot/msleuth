@@ -6,7 +6,7 @@ describe('query', () => {
     const metadata = await query([
       {
         launchboxId: 140,
-        libretroId: '23a02b3f92193510329426621b8a23fd94ad886e',
+        libretroId: 'f9cdb2326feed8f40eb50940e3cae3feea41d82f',
       },
     ])
     expect(metadata).toMatchObject([
